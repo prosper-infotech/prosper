@@ -5,6 +5,7 @@ import Button from '../ui/Button'
 import { submitToPrivyr } from './privyr'
 import { submitToCrm } from './crm'
 import { submitToZoho } from './zoho'
+import { trackLead } from '../../utils/openaiPixel'
 
 const FORMSPREE_ID = import.meta.env.VITE_FORMSPREE_ID
 
@@ -64,6 +65,7 @@ export default function ContactForm() {
         message: data.message,
         campaign: 'Website Contact Form',
       })
+      trackLead()
       setStatus('success')
       reset()
       setPhoneKey((k) => k + 1)

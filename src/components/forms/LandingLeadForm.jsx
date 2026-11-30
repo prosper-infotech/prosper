@@ -7,6 +7,7 @@ import { submitToPrivyr } from './privyr'
 import { submitToCrm } from './crm'
 import { submitToZoho } from './zoho'
 import { attributeSource, captureUtmParams } from '../../utils/attribution'
+import { trackLead } from '../../utils/openaiPixel'
 
 const FORMSPREE_ID = import.meta.env.VITE_FORMSPREE_ID
 
@@ -100,6 +101,7 @@ export default function LandingLeadForm({
         event_category: campaign,
         event_label: data.service,
       })
+      trackLead()
       sessionStorage.setItem('lp_lead_submitted', campaign)
       navigate(`/lp/thank-you?campaign=${encodeURIComponent(campaign)}`)
     } catch {

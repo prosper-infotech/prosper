@@ -105,6 +105,13 @@
       // the hook on initial load.
       gtag('config', 'G-3ZLHC0MC7F', { send_page_view: false });
     </script>
+
+    <!-- OpenAI Ads measurement pixel. Page views and leads are sent from
+         src/utils/openaiPixel.js. Console logging is on everywhere except the live site. -->
+    <script>
+      !function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");
+      oaiq("init", { pixelId: "KNekWAY1Zy1dRM4gVjq8oc", debug: location.hostname !== "www.prosperinfotech.com" });
+    </script>
   </head>
   <body>
     <div id="root"></div>

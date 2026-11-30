@@ -2,7 +2,7 @@ import Breadcrumb from '../components/ui/Breadcrumb'
 import Reveal from '../components/motion/Reveal'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 
-const EFFECTIVE_DATE = 'August 10, 2026'
+const EFFECTIVE_DATE = 'November 30, 2026'
 
 const SECTIONS = [
   {
@@ -19,13 +19,14 @@ const SECTIONS = [
     ],
     list: [
       'Information you provide directly — such as your name, email address, phone number, company name, and message when you submit a contact form, request a demo, or book a consultation.',
-      'Information collected automatically — such as your IP address, browser type, device type, pages visited, referring URL, and approximate location, gathered through Google Analytics and similar tools.',
+      'Information collected automatically — such as your IP address, browser type, device type, pages visited, referring URL, and approximate location, gathered through Google Analytics, the OpenAI Ads measurement pixel and similar tools.',
     ],
   },
   {
     title: 'Cookies and Tracking Technologies',
     body: [
       'We use Google Analytics (GA4) to understand how visitors use our site, and Google Ads conversion tracking to measure the performance of our advertising campaigns. These tools use cookies and similar technologies to collect data such as pages viewed, time on site, and whether a visitor arrived via a paid ad.',
+      'We also use the OpenAI Ads measurement pixel to measure the performance of our advertising on OpenAI services such as ChatGPT. It uses cookies and similar technologies to record pages viewed and whether an enquiry form was submitted.',
       'You can control or disable cookies through your browser settings, or opt out of Google Analytics tracking using the Google Analytics Opt-out Browser Add-on, available at tools.google.com/dlpage/gaoptout.',
     ],
   },
@@ -46,6 +47,7 @@ const SECTIONS = [
     list: [
       'Formspree — processes and delivers contact and lead form submissions to our team',
       'Google Analytics & Google Ads — provide website analytics and advertising performance measurement',
+      'OpenAI — provides advertising performance measurement through its measurement pixel',
       'YouTube — embedded video content on our Videos page, subject to Google’s privacy policy',
     ],
     footer:
