@@ -1444,6 +1444,154 @@ const POSTS = [
       },
     ],
   },
+
+  {
+    slug: 'record-eway-bills-october-2026-yard-and-dock-readiness',
+    title: 'E-Way Bills Hit a Record in October 2026. Is Your Gate Ready?',
+    category: 'Logistics Automation',
+    excerpt:
+      'India generated 156.21 million e-way bills in October 2026. Here is what a busier season asks of your gate, yard and dock, in plain words.',
+    date: '2026-12-01',
+    readTime: '2 min read',
+    related: ['cost-of-yard-congestion', 'gatevision-ai-explained', 'logistics-automation-solutions-what-to-automate-first'],
+    relatedLinks: [{ label: 'Yard Solutions', path: '/solutions/yard-solutions' }, { label: 'Gate, Yard & Dock Vision AI', path: '/solutions/gate-yard-dock-vision-ai' }],
+    sources: [{ label: 'Daijiworld: E-way bill generation hits record 156.21 million in October (GSTN data)', url: 'https://daijiworld.com/news/newsDisplay?newsID=1334611' }],
+    sections: [
+      {
+        body: 'October was a busy month on Indian roads. According to GSTN data reported on 7 November, businesses generated 156.21 million e-way bills in October 2026. That is 23.14% more than October last year, and 10.37% more than September, which was itself a record.',
+      },
+      {
+        heading: 'Why the number jumped',
+        body: 'Experts quoted in the report point to festive demand and busy trade. They also say last year is an unusual comparison, because many buyers held back around the GST rate changes in September 2025. Lower rates may also have brought more small businesses into the formal system.',
+      },
+      {
+        heading: 'What it does and does not tell you',
+        body: 'An e-way bill is a document for a consignment, so the count shows how often goods moved on paper. It is not the same as tonnes or rupees, and your own business may look quite different. Still, if your gate felt crowded in October, you were probably not imagining it.',
+      },
+      {
+        heading: 'Where busy months hurt first',
+        body: 'Usually at the gate. A guard writes down a truck number, someone checks a document, and a queue builds behind them. Next comes the yard, where nobody is quite sure which trailer is parked where. Then the dock, where loaders wait for a truck that is already inside. We wrote about [what yard congestion really costs](/resources/blog/cost-of-yard-congestion) if you want the longer story.',
+      },
+      {
+        heading: 'Three things to check before the next peak',
+        body: 'First, time a few trucks from arrival to gate-out, so you have a real number and not a guess. Second, see how much is typed by hand. Cameras can now [read truck plates and container numbers at the gate](/resources/blog/gatevision-ai-explained). Third, make sure the yard and the dock see the same information at the same time.',
+      },
+      {
+        heading: 'Start small',
+        body: 'You do not need to automate everything at once. Pick the one point where trucks wait longest, fix that, and measure again. Our guide on [what to automate first](/resources/blog/logistics-automation-solutions-what-to-automate-first) can help you choose.',
+      },
+    ],
+  },
+
+  {
+    slug: 'gs1-sunrise-2027-2d-barcodes-what-to-check',
+    title: '2D Barcodes Are Coming to Checkout by 2027: What to Check Now',
+    category: 'Barcode Technology',
+    excerpt:
+      'GS1 Sunrise 2027 moves retail from the old striped barcode towards QR-style 2D codes. A simple checklist for brands, suppliers and stores.',
+    date: '2026-12-01',
+    readTime: '2 min read',
+    related: ['rfid-vs-barcode', 'retail-rfid-inventory-accuracy', 'fixed-vs-handheld-rfid-readers'],
+    relatedLinks: [{ label: 'RFID & Barcode Products', path: '/products/rfid-assets' }, { label: 'Retail', path: '/industries/retail' }],
+    sources: [{ label: 'GS1 US: Sunrise 2027', url: 'https://www.gs1us.org/industries-and-insights/by-topic/sunrise-2027' }],
+    sections: [
+      {
+        body: 'The striped barcode on a packet has served shops for decades. The retail industry is now preparing to read 2D barcodes, such as QR codes, at the checkout too. GS1 US calls this Sunrise 2027, and describes it as a shift from 1D UPC barcodes to 2D barcodes.',
+      },
+      {
+        heading: 'What is being asked',
+        body: 'Retailers are asked to have checkout scanners that can read 2D codes and pick out the product number, called the GTIN. Brands are asked to add 2D codes to their packaging. Where a pack already has a QR code, it should follow a standard called GS1 Digital Link so that it carries the product number.',
+      },
+      {
+        heading: 'What it does not say',
+        body: 'GS1 US says you do not need to use every feature of 2D codes by that date, and it suggests a step-by-step approach. The page does not announce that old barcodes will stop working. If you sell to a particular retailer, ask them directly what they expect and by when.',
+      },
+      {
+        heading: 'Why a 2D code is useful',
+        body: 'It can hold far more than a product number. Depending on how you set it up, that can mean a batch number or an expiry date. In a warehouse, that helps you ship older stock first and find a specific batch quickly.',
+      },
+      {
+        heading: 'A short checklist',
+        body: 'Test your scanners with a QR code today. A scanner that only reads 1D barcodes will not read it. Check that your billing or warehouse software accepts the extra data and does not just show a web address. Print a sample label and scan it from the pack, in your own lighting. If you export to the United States, check your packaging plans early.',
+      },
+      {
+        heading: 'If you need new scanners',
+        body: 'Buy 2D capable models when you next replace equipment, so you are not buying twice. We list handheld, wireless and fixed-mount [barcode and QR scanners](/products/rfid-assets#scanners), and you can ask for a quote. If you are also weighing RFID, read [RFID vs. barcode](/resources/blog/rfid-vs-barcode).',
+      },
+    ],
+  },
+
+  {
+    slug: 'fsma-204-food-traceability-2028-what-exporters-should-do',
+    title: 'FSMA 204 Moves to 2028: What Food Suppliers Should Do With the Extra Time',
+    category: 'Cold Chain',
+    excerpt:
+      'The US food traceability rule is not being enforced before 20 July 2028. Here is who it covers and how to use the time well.',
+    date: '2026-12-01',
+    readTime: '2 min read',
+    related: ['cold-chain-reefer-monitoring', 'rfid-vs-barcode', 'live-truck-tracking-port-to-cfs'],
+    relatedLinks: [{ label: 'Cold Chain', path: '/industries/cold-chain' }, { label: 'RFID & GPS Solutions', path: '/solutions/rfid-gps-solutions' }],
+    sources: [{ label: 'FDA: Food Traceability Final Rule (FSMA 204)', url: 'https://www.fda.gov/food/food-safety-modernization-act-fsma/fsma-final-rule-requirements-additional-traceability-records-certain-foods' }],
+    sections: [
+      {
+        body: 'The US Food and Drug Administration has a rule that asks for better records on certain higher-risk foods. It was first due to apply from 20 January 2026. The FDA proposed moving the date by 30 months to 20 July 2028, and says Congress has directed it not to enforce the rule before then. The agency says it intends to comply.',
+      },
+      {
+        heading: 'Who it covers',
+        body: 'It applies to those who make, process, pack or hold foods on the FDA Food Traceability List. That includes foreign firms producing food for people in the United States. So an exporter in India can be affected. Check the list itself for your products, and ask your US buyer what they will need from you.',
+      },
+      {
+        heading: 'What the records are about',
+        body: 'In simple terms, you record key details at key moments, such as when food is received, changed or shipped, and you tie them to a traceability lot code. When there is a safety problem, the idea is that the affected lots can be found quickly instead of recalling everything.',
+      },
+      {
+        heading: 'Do not wait until 2028',
+        body: 'Buyers may ask for this data earlier than the government does. Fixing records also takes longer than it sounds, because the gaps are usually between two companies or two shifts.',
+      },
+      {
+        heading: 'A good first year',
+        body: 'List your products against the FDA list. Follow one batch from receiving to dispatch and note where the trail breaks. Give every lot a code that can be scanned, using [barcodes or RFID](/resources/blog/rfid-vs-barcode). For chilled goods, keep temperature records alongside the lot, as we describe in [cold chain and reefer monitoring](/resources/blog/cold-chain-reefer-monitoring).',
+      },
+      {
+        heading: 'One caution',
+        body: 'This is a general explanation, not legal advice. Dates and details can change, so check the FDA page linked below and speak to a compliance adviser before you decide.',
+      },
+    ],
+  },
+
+  {
+    slug: 'dhl-adaptive-robots-what-smaller-warehouses-can-learn',
+    title: 'DHL Is Testing Adaptive Robots. What Can a Smaller Warehouse Learn?',
+    category: 'Warehouse Management',
+    excerpt:
+      'DHL Supply Chain is trying robots that adjust to changing conditions, plus AI to coordinate work. The useful lessons do not need a DHL budget.',
+    date: '2026-12-01',
+    readTime: '2 min read',
+    related: ['ai-powered-logistics-solutions-real-vs-hype', 'warehouse-automation-solutions-where-to-start', 'forklift-automation-system-without-new-forklifts'],
+    relatedLinks: [{ label: 'Warehouse Solutions', path: '/solutions/warehouse-solutions' }, { label: 'AI & Computer Vision', path: '/solutions/ai-computer-vision' }],
+    sources: [{ label: 'Robotics & Automation News: DHL Supply Chain pilots adaptive robotics and AI orchestration (15 November 2026)', url: 'https://roboticsandautomationnews.com/2026/11/15/dhl-supply-chain-pilots-adaptive-robotics-and-ai-orchestration-in-warehouse-operations/107189/' }],
+    sections: [
+      {
+        body: 'In November 2026, DHL Supply Chain said it is testing adaptive AI-powered robots and bringing AI orchestration into live warehouses. Adaptive here means a robot can read a changing situation and adjust, instead of only repeating fixed steps. Orchestration means software that links people, machines and data so work goes to the right place.',
+      },
+      {
+        heading: 'The scale behind it',
+        body: 'DHL says it has more than 9,000 robots in its network and has completed over 1.5 billion robotic picks. It also says people remain central, with robots taking on repetitive and physically heavy work. These are the company’s own figures, as reported in the trade press.',
+      },
+      {
+        heading: 'Do not copy the robots, copy the order',
+        body: 'A company that size has spent years getting clean data and steady processes in place. That is the part worth copying. A robot cannot fix a warehouse where stock is not where the system says it is.',
+      },
+      {
+        heading: 'Where a smaller site can start',
+        body: 'Know what you have and where it is. That can be [a good warehouse system](/products/software/wms), RFID, or cameras that watch pallet movement. Then look at where people walk or wait the most. Often the first gain comes from [adding sensing to the forklifts you already own](/resources/blog/forklift-automation-system-without-new-forklifts), not from buying new machines.',
+      },
+      {
+        heading: 'Questions to ask before spending',
+        body: 'What problem are we solving, in one sentence? How will we measure it before and after? What happens when the system is wrong or the network drops? Who on the floor will use it every day? If a supplier cannot answer these clearly, wait. Our guide on [what is real and what is hype in AI](/resources/blog/ai-powered-logistics-solutions-real-vs-hype) goes further.',
+      },
+    ],
+  },
 ]
 
 // Newest first, so the blog page and each article's "more posts" list always lead with the latest.

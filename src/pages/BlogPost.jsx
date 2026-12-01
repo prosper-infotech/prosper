@@ -107,6 +107,26 @@ export default function BlogPost() {
             </div>
           ))}
 
+          {post.sources?.length > 0 && (
+            <div className="mt-4 text-sm text-ink-500">
+              <span className="font-semibold text-ink-900">Sources:</span>
+              <ul className="mt-1 list-disc pl-5">
+                {post.sources.map((source) => (
+                  <li key={source.url}>
+                    <a
+                      href={source.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-2 transition-colors hover:text-primary"
+                    >
+                      {source.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {post.relatedLinks?.length > 0 && (
             <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-ink-200 pt-6">
               <span className="text-sm font-semibold text-ink-900">See also:</span>
