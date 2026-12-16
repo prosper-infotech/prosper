@@ -1500,7 +1500,7 @@ const POSTS = [
     category: 'Logistics Automation',
     excerpt:
       'India generated 156.21 million e-way bills in October 2026. Here is what a busier season asks of your gate, yard and dock, in plain words.',
-    date: '2026-12-01',
+    date: '2026-12-18',
     readTime: '2 min read',
     related: ['cost-of-yard-congestion', 'gatevision-ai-explained', 'logistics-automation-solutions-what-to-automate-first'],
     relatedLinks: [{ label: 'Yard Solutions', path: '/solutions/yard-solutions' }, { label: 'Gate, Yard & Dock Vision AI', path: '/solutions/gate-yard-dock-vision-ai' }],
@@ -1538,7 +1538,7 @@ const POSTS = [
     category: 'Barcode Technology',
     excerpt:
       'GS1 Sunrise 2027 moves retail from the old striped barcode towards QR-style 2D codes. A simple checklist for brands, suppliers and stores.',
-    date: '2026-12-01',
+    date: '2026-12-22',
     readTime: '2 min read',
     related: ['rfid-vs-barcode', 'retail-rfid-inventory-accuracy', 'fixed-vs-handheld-rfid-readers'],
     relatedLinks: [{ label: 'RFID & Barcode Products', path: '/products/rfid-assets' }, { label: 'Retail', path: '/industries/retail' }],
@@ -1576,7 +1576,7 @@ const POSTS = [
     category: 'Cold Chain',
     excerpt:
       'The US food traceability rule is not being enforced before 20 July 2028. Here is who it covers and how to use the time well.',
-    date: '2026-12-01',
+    date: '2026-12-26',
     readTime: '2 min read',
     related: ['cold-chain-reefer-monitoring', 'rfid-vs-barcode', 'live-truck-tracking-port-to-cfs'],
     relatedLinks: [{ label: 'Cold Chain', path: '/industries/cold-chain' }, { label: 'RFID & GPS Solutions', path: '/solutions/rfid-gps-solutions' }],
@@ -1614,7 +1614,7 @@ const POSTS = [
     category: 'Warehouse Management',
     excerpt:
       'DHL Supply Chain is trying robots that adjust to changing conditions, plus AI to coordinate work. The useful lessons do not need a DHL budget.',
-    date: '2026-12-01',
+    date: '2026-12-30',
     readTime: '2 min read',
     related: ['ai-powered-logistics-solutions-real-vs-hype', 'warehouse-automation-solutions-where-to-start', 'forklift-automation-system-without-new-forklifts'],
     relatedLinks: [{ label: 'Warehouse Solutions', path: '/solutions/warehouse-solutions' }, { label: 'AI & Computer Vision', path: '/solutions/ai-computer-vision' }],
@@ -1646,4 +1646,9 @@ const POSTS = [
 
 // Newest first, so the blog page and each article's "more posts" list always lead with the latest.
 // New posts can be added anywhere in the list above; the order comes from their `date`.
-export const BLOG_POSTS = [...POSTS].sort((a, b) => new Date(b.date) - new Date(a.date))
+// Posts dated in the future stay hidden until that day (checked in the visitor's browser),
+// so several posts can be written ahead and go live one by one.
+const TODAY = new Date().toLocaleDateString('en-CA')
+export const BLOG_POSTS = POSTS.filter((p) => p.date <= TODAY).sort(
+  (a, b) => new Date(b.date) - new Date(a.date),
+)
