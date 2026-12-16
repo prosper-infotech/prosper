@@ -9,14 +9,14 @@ export const DEMOS = [
     uploaded: '2026-11-13T01:32:46-08:00',
   },
   {
-    id: 'FC58M9LK3Og',
+    id: 'l-rzFOW_GFA',
     title: 'Smart CFS Automation in Hindi | AI se Container Yard Management | ContainerVision AI Demo',
     duration: '4:35',
     iso: 'PT4M35S',
     uploaded: '2026-11-07T22:30:23-08:00',
   },
   {
-    id: '6LxOQYq13RQ',
+    id: 'xaKGzscZpmY',
     title: 'Smart CFS Automation in India | JNCH Public Notice 120/2026 Compliance | ContainerVision AI Demo',
     duration: '4:35',
     iso: 'PT4M35S',
