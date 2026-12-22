@@ -5,6 +5,9 @@ import { ArrowRight } from 'lucide-react'
 import Breadcrumb from '../components/ui/Breadcrumb'
 import CTABand from '../components/ui/CTABand'
 import Reveal from '../components/motion/Reveal'
+import { AnswerSummary, FAQBlock } from '../components/ui/AnswerBlocks'
+import { withFaqSchema } from '../utils/faqSchema'
+import { SERVICE_ANSWERS } from '../data/serviceAnswers'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import { AI_SERVICES } from '../data/aiServicesDetail'
 import RelatedContent from '../components/ui/RelatedContent'
@@ -82,33 +85,40 @@ function ServiceCard({ service }) {
   )
 }
 
+const ANSWERS = SERVICE_ANSWERS['/services/ai-software-development']
+
 export default function AIServicesHub() {
   useDocumentTitle(
     'AI Software Development | Prosper Infotech',
     'AI, Machine Learning, Computer Vision, OCR, Automation, Analytics, and Edge AI software development, purpose-built for logistics and supply-chain operations.',
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Service',
-      name: 'AI Software Development',
-      description:
-        'AI, Machine Learning, Computer Vision, OCR, Automation, Analytics, and Edge AI software development, purpose-built for logistics and supply-chain operations.',
-      provider: { '@type': 'Organization', name: 'Prosper Infotech', url: 'https://www.prosperinfotech.com' },
-      url: 'https://www.prosperinfotech.com/services/ai-software-development',
-      serviceType: 'AI Software Development',
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'AI Software Development Services',
-        itemListElement: AI_SERVICES.map((service) => ({
-          '@type': 'Offer',
-          itemOffered: { '@type': 'Service', name: service.label, url: `https://www.prosperinfotech.com${service.path}` },
-        })),
+    withFaqSchema(
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'AI Software Development',
+        description:
+          'AI, Machine Learning, Computer Vision, OCR, Automation, Analytics, and Edge AI software development, purpose-built for logistics and supply-chain operations.',
+        provider: { '@type': 'Organization', name: 'Prosper Infotech', url: 'https://www.prosperinfotech.com' },
+        url: 'https://www.prosperinfotech.com/services/ai-software-development',
+        serviceType: 'AI Software Development',
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'AI Software Development Services',
+          itemListElement: AI_SERVICES.map((service) => ({
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', name: service.label, url: `https://www.prosperinfotech.com${service.path}` },
+          })),
+        },
       },
-    }
+      ANSWERS?.faqs,
+    )
   )
 
   return (
     <>
       <Breadcrumb title="AI Software Development" parent="Services" parentPath="/services" />
+
+      <AnswerSummary>{ANSWERS.summary}</AnswerSummary>
 
       <section className="relative overflow-hidden bg-gradient-to-br from-primary-dark via-navy to-[#081a3d]">
         <div className="pointer-events-none absolute -top-16 -right-10 h-72 w-72 rounded-full bg-gold/25 blur-[110px]" />
@@ -145,6 +155,8 @@ export default function AIServicesHub() {
           ))}
         </div>
       </section>
+
+      <FAQBlock title="Frequently asked questions" faqs={ANSWERS.faqs} />
 
       <RelatedContent path="/services/ai-software-development" />
       <CTABand

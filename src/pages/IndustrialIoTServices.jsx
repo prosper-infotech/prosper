@@ -4,6 +4,9 @@ import { Code2, Radio, Camera, Cpu, Cloud, CheckCircle2 } from 'lucide-react'
 import Breadcrumb from '../components/ui/Breadcrumb'
 import CTABand from '../components/ui/CTABand'
 import Reveal from '../components/motion/Reveal'
+import { AnswerSummary, FAQBlock } from '../components/ui/AnswerBlocks'
+import { withFaqSchema } from '../utils/faqSchema'
+import { SERVICE_ANSWERS } from '../data/serviceAnswers'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import RelatedContent from '../components/ui/RelatedContent'
 
@@ -57,20 +60,25 @@ const POINTS = [
   },
 ]
 
+const ANSWERS = SERVICE_ANSWERS['/services/industrial-iot-services']
+
 export default function IndustrialIoTServices() {
   useDocumentTitle(
     'Industrial IoT Services | Prosper Infotech',
     'Custom IoT firmware, LoRaWAN networks, device and camera integration, edge AI, and cloud connectivity for connected industrial and factory operations.',
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Service',
-      name: 'Industrial IoT Services',
-      description:
-        'Custom IoT firmware, LoRaWAN networks, device and camera integration, edge AI, and cloud connectivity for connected industrial and factory operations.',
-      provider: { '@type': 'Organization', name: 'Prosper Infotech', url: 'https://www.prosperinfotech.com' },
-      url: 'https://www.prosperinfotech.com/services/industrial-iot-services',
-      serviceType: 'Industrial IoT Services',
-    }
+    withFaqSchema(
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'Industrial IoT Services',
+        description:
+          'Custom IoT firmware, LoRaWAN networks, device and camera integration, edge AI, and cloud connectivity for connected industrial and factory operations.',
+        provider: { '@type': 'Organization', name: 'Prosper Infotech', url: 'https://www.prosperinfotech.com' },
+        url: 'https://www.prosperinfotech.com/services/industrial-iot-services',
+        serviceType: 'Industrial IoT Services',
+      },
+      ANSWERS?.faqs,
+    )
   )
 
   const location = useLocation()
@@ -87,6 +95,8 @@ export default function IndustrialIoTServices() {
   return (
     <>
       <Breadcrumb title="Industrial IoT Services" parent="Services" parentPath="/services" />
+
+      <AnswerSummary>{ANSWERS.summary}</AnswerSummary>
 
       <section className="max-w-5xl mx-auto px-6 pt-16 pb-4">
         <Reveal className="flex flex-col gap-5">
@@ -197,6 +207,8 @@ export default function IndustrialIoTServices() {
           })}
         </div>
       </section>
+
+      <FAQBlock title="Frequently asked questions" faqs={ANSWERS.faqs} />
 
       <RelatedContent path="/services/industrial-iot-services" />
       <CTABand

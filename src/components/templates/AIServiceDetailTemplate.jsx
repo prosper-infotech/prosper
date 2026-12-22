@@ -4,6 +4,9 @@ import { ArrowRight } from 'lucide-react'
 import Breadcrumb from '../ui/Breadcrumb'
 import CTABand from '../ui/CTABand'
 import Reveal from '../motion/Reveal'
+import { AnswerSummary, FAQBlock } from '../ui/AnswerBlocks'
+import { withFaqSchema } from '../../utils/faqSchema'
+import { SERVICE_ANSWERS } from '../../data/serviceAnswers'
 import useDocumentTitle from '../../hooks/useDocumentTitle'
 import { AI_SERVICES } from '../../data/aiServicesDetail'
 import RelatedContent from '../../components/ui/RelatedContent'
@@ -86,15 +89,23 @@ export default function AIServiceDetailTemplate({ detail }) {
   const styles = STYLES
   const siblings = AI_SERVICES.filter((s) => s.path !== path)
 
-  useDocumentTitle(seoTitle, seoDescription, {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: label,
-    description: seoDescription,
-    provider: { '@type': 'Organization', name: 'Prosper Infotech', url: 'https://www.prosperinfotech.com' },
-    url: `https://www.prosperinfotech.com${path}`,
-    serviceType: 'AI Software Development',
-  })
+  const answers = SERVICE_ANSWERS[path]
+  useDocumentTitle(
+    seoTitle,
+    seoDescription,
+    withFaqSchema(
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: label,
+        description: seoDescription,
+        provider: { '@type': 'Organization', name: 'Prosper Infotech', url: 'https://www.prosperinfotech.com' },
+        url: `https://www.prosperinfotech.com${path}`,
+        serviceType: 'AI Software Development',
+      },
+      answers?.faqs,
+    ),
+  )
 
   return (
     <>
@@ -105,6 +116,8 @@ export default function AIServiceDetailTemplate({ detail }) {
         icon={Icon}
         description={seoDescription}
       />
+
+      <AnswerSummary>{answers?.summary}</AnswerSummary>
 
       <section className="max-w-4xl mx-auto px-6 pt-16 pb-4 text-center">
         <Reveal className="flex flex-col items-center gap-4">
@@ -204,6 +217,8 @@ export default function AIServiceDetailTemplate({ detail }) {
           </Link>
         </div>
       </section>
+
+      <FAQBlock title={`Questions about ${label}`} faqs={answers?.faqs} />
 
       <RelatedContent path={path} />
       <CTABand title={cta} description="Talk to our team about the right AI approach for your operation." />

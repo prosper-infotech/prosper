@@ -18,6 +18,9 @@ import Breadcrumb from '../components/ui/Breadcrumb'
 import SectionHeading from '../components/ui/SectionHeading'
 import CTABand from '../components/ui/CTABand'
 import Reveal from '../components/motion/Reveal'
+import { AnswerSummary, FAQBlock } from '../components/ui/AnswerBlocks'
+import { withFaqSchema } from '../utils/faqSchema'
+import { SERVICE_ANSWERS } from '../data/serviceAnswers'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import RelatedContent from '../components/ui/RelatedContent'
 
@@ -189,25 +192,32 @@ const WHY_CHOOSE_US = [
   'Commitment to performance, reliability, and business continuity',
 ]
 
+const ANSWERS = SERVICE_ANSWERS['/ibm-i-as400']
+
 export default function IBMiAS400() {
   useDocumentTitle(
     'AS400 / IBM i Services | Prosper Infotech',
     'End-to-end IBM i (AS400) consulting, development, modernization, migration, and 24/7 support — RPG/RPGLE, COBOL, system administration, and cloud integration.',
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Service',
-      name: 'AS400 / IBM i Services',
-      description:
-        'End-to-end IBM i (AS400) consulting, development, modernization, migration, and 24/7 support — RPG/RPGLE, COBOL, system administration, and cloud integration.',
-      provider: { '@type': 'Organization', name: 'Prosper Infotech', url: 'https://www.prosperinfotech.com' },
-      url: 'https://www.prosperinfotech.com/ibm-i-as400',
-      serviceType: 'IBM i / AS400 Services',
-    }
+    withFaqSchema(
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'AS400 / IBM i Services',
+        description:
+          'End-to-end IBM i (AS400) consulting, development, modernization, migration, and 24/7 support — RPG/RPGLE, COBOL, system administration, and cloud integration.',
+        provider: { '@type': 'Organization', name: 'Prosper Infotech', url: 'https://www.prosperinfotech.com' },
+        url: 'https://www.prosperinfotech.com/ibm-i-as400',
+        serviceType: 'IBM i / AS400 Services',
+      },
+      ANSWERS?.faqs,
+    )
   )
 
   return (
     <>
       <Breadcrumb title="IBM i / AS400" />
+
+      <AnswerSummary>{ANSWERS.summary}</AnswerSummary>
 
       <section className="max-w-4xl mx-auto px-6 pt-16 pb-8 text-center">
         <Reveal className="flex flex-col items-center gap-4">
@@ -339,6 +349,8 @@ export default function IBMiAS400() {
           </div>
         </div>
       </section>
+
+      <FAQBlock title="Frequently asked questions" faqs={ANSWERS.faqs} />
 
       <RelatedContent path="/ibm-i-as400" />
       <CTABand

@@ -27,6 +27,9 @@ import Breadcrumb from '../components/ui/Breadcrumb'
 import SectionHeading from '../components/ui/SectionHeading'
 import CTABand from '../components/ui/CTABand'
 import Reveal from '../components/motion/Reveal'
+import { AnswerSummary, FAQBlock } from '../components/ui/AnswerBlocks'
+import { withFaqSchema } from '../utils/faqSchema'
+import { SERVICE_ANSWERS } from '../data/serviceAnswers'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import { REGIONS } from '../data/company'
 import { FLAG_COMPONENTS } from '../components/ui/RegionFlags'
@@ -143,20 +146,25 @@ const PROOF = [
   { icon: Truck, title: 'Asset & Fleet Tracking', description: 'SIM GPS, LoRaWAN, BLE, GNSS and RFID solutions for trailers, equipment, vehicles and high-value assets.' },
 ]
 
+const ANSWERS = SERVICE_ANSWERS['/services/technology-outsourcing']
+
 export default function TechnologyOutsourcing() {
   useDocumentTitle(
     'Technology Resource Outsourcing | AI, IoT & Logistics Software Engineering | Prosper Infotech',
     'Extend your engineering team with specialists in AI/ML, Computer Vision, RFID, GPS/RTK, LoRaWAN, Industrial IoT, Edge AI, WMS/YMS and container automation — from a single specialist to a complete delivery team.',
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Service',
-      name: 'Technology Resource Outsourcing',
-      description:
-        'Extend your engineering team with specialists in AI/ML, Computer Vision, RFID, GPS/RTK, LoRaWAN, Industrial IoT, Edge AI, WMS/YMS and container automation — from a single specialist to a complete delivery team.',
-      provider: { '@type': 'Organization', name: 'Prosper Infotech', url: 'https://www.prosperinfotech.com' },
-      url: 'https://www.prosperinfotech.com/services/technology-outsourcing',
-      serviceType: 'Technology Resource Outsourcing',
-    }
+    withFaqSchema(
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'Technology Resource Outsourcing',
+        description:
+          'Extend your engineering team with specialists in AI/ML, Computer Vision, RFID, GPS/RTK, LoRaWAN, Industrial IoT, Edge AI, WMS/YMS and container automation — from a single specialist to a complete delivery team.',
+        provider: { '@type': 'Organization', name: 'Prosper Infotech', url: 'https://www.prosperinfotech.com' },
+        url: 'https://www.prosperinfotech.com/services/technology-outsourcing',
+        serviceType: 'Technology Resource Outsourcing',
+      },
+      ANSWERS?.faqs,
+    )
   )
 
   return (
@@ -169,6 +177,7 @@ export default function TechnologyOutsourcing() {
       />
 
       <div className="bg-gradient-to-b from-[#fffdf6] to-[#fff8dc]">
+        <AnswerSummary>{ANSWERS.summary}</AnswerSummary>
         {/* Intro */}
         <section className="max-w-3xl mx-auto px-6 pt-12 pb-4 text-center">
           <Reveal className="flex flex-col gap-4">
@@ -340,6 +349,8 @@ export default function TechnologyOutsourcing() {
             </div>
           </Reveal>
         </section>
+
+        <FAQBlock title="Frequently asked questions" faqs={ANSWERS.faqs} />
 
         <RelatedContent path="/services/technology-outsourcing" />
         <CTABand

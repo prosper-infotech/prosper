@@ -5,6 +5,8 @@ import SectionHeading from '../ui/SectionHeading'
 import CTABand from '../ui/CTABand'
 import Reveal from '../motion/Reveal'
 import useDocumentTitle from '../../hooks/useDocumentTitle'
+import { AnswerSummary, FAQBlock } from '../ui/AnswerBlocks'
+import { withFaqSchema } from '../../utils/faqSchema'
 
 export default function IconCardOverviewTemplate({
   title,
@@ -19,14 +21,21 @@ export default function IconCardOverviewTemplate({
   seoTitle,
   seoDescription,
   h1,
+  answers,
 }) {
-  useDocumentTitle(seoTitle || `${title} | Prosper Infotech`, seoDescription)
+  useDocumentTitle(
+    seoTitle || `${title} | Prosper Infotech`,
+    seoDescription,
+    answers?.faqs ? withFaqSchema({ '@context': 'https://schema.org', '@type': 'WebPage', name: seoTitle || title }, answers.faqs) : undefined,
+  )
 
   const gridCols = columns === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'
 
   return (
     <>
       <Breadcrumb title={title} h1={h1} />
+
+      <AnswerSummary>{answers?.summary}</AnswerSummary>
 
       <section className="max-w-7xl mx-auto px-6 py-20">
         {heading && <SectionHeading eyebrow={eyebrow} title={heading} />}
@@ -81,6 +90,8 @@ export default function IconCardOverviewTemplate({
           })}
         </div>
       </section>
+
+      <FAQBlock title={`Questions about ${title}`} faqs={answers?.faqs} />
 
       <CTABand title={ctaTitle} description={ctaDescription} />
     </>

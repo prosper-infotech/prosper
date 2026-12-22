@@ -4,6 +4,9 @@ import { Lightbulb, Wrench, Cable, LifeBuoy, CheckCircle2 } from 'lucide-react'
 import Breadcrumb from '../components/ui/Breadcrumb'
 import CTABand from '../components/ui/CTABand'
 import Reveal from '../components/motion/Reveal'
+import { AnswerSummary, FAQBlock } from '../components/ui/AnswerBlocks'
+import { withFaqSchema } from '../utils/faqSchema'
+import { SERVICE_ANSWERS } from '../data/serviceAnswers'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import RelatedContent from '../components/ui/RelatedContent'
 
@@ -49,20 +52,25 @@ const POINTS = [
   },
 ]
 
+const ANSWERS = SERVICE_ANSWERS['/services/rfid-services']
+
 export default function RFIDServices() {
   useDocumentTitle(
     'RFID Services | Prosper Infotech',
     'End-to-end RFID deployment — consulting, implementation, system integration, and ongoing support — so your RFID investment works from day one.',
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Service',
-      name: 'RFID Services',
-      description:
-        'End-to-end RFID deployment — consulting, implementation, system integration, and ongoing support — so your RFID investment works from day one.',
-      provider: { '@type': 'Organization', name: 'Prosper Infotech', url: 'https://www.prosperinfotech.com' },
-      url: 'https://www.prosperinfotech.com/services/rfid-services',
-      serviceType: 'RFID Services',
-    }
+    withFaqSchema(
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'RFID Services',
+        description:
+          'End-to-end RFID deployment — consulting, implementation, system integration, and ongoing support — so your RFID investment works from day one.',
+        provider: { '@type': 'Organization', name: 'Prosper Infotech', url: 'https://www.prosperinfotech.com' },
+        url: 'https://www.prosperinfotech.com/services/rfid-services',
+        serviceType: 'RFID Services',
+      },
+      ANSWERS?.faqs,
+    )
   )
 
   const location = useLocation()
@@ -79,6 +87,8 @@ export default function RFIDServices() {
   return (
     <>
       <Breadcrumb title="RFID Services" parent="Services" parentPath="/services" />
+
+      <AnswerSummary>{ANSWERS.summary}</AnswerSummary>
 
       <section className="max-w-5xl mx-auto px-6 pt-16 pb-4">
         <Reveal className="flex flex-col gap-5">
@@ -189,6 +199,8 @@ export default function RFIDServices() {
           })}
         </div>
       </section>
+
+      <FAQBlock title="Frequently asked questions" faqs={ANSWERS.faqs} />
 
       <RelatedContent path="/services/rfid-services" />
       <CTABand

@@ -127,6 +127,18 @@ const FAQS = [
     a: 'We work end to end: consulting, engineering, deployment, integration and support. We connect to your existing ERP, WMS, TMS or YMS, install the hardware and train your team for go-live.',
   },
   {
+    q: "What is Prosper Infotech's mission?",
+    a: 'To simplify complex operations through intelligent technology, automation, and real-time visibility. Our vision is a future where businesses operate with greater visibility, intelligence, and automation.',
+  },
+  {
+    q: 'Can Prosper Infotech work with the systems we already use?',
+    a: 'Yes. We integrate with existing ERP, WMS, TMS, YMS, SAP and IBM i (AS400) systems, so you do not have to replace what already works.',
+  },
+  {
+    q: 'How can I talk to Prosper Infotech or see a demo?',
+    a: 'Use the contact form on our website, call +1 940 758 3271 (USA) or +91 922 689 1830 (India), message us on WhatsApp, or book a demo through the Book A Demo link.',
+  },
+  {
     q: 'Does Prosper Infotech provide 24×7 support?',
     a: 'Yes. Production monitoring and a technical help desk are available 24×7, including remote support after go-live.',
   },
