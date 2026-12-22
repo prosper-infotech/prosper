@@ -132,9 +132,8 @@ const POLICIES = {
       {
         title: 'Payment',
         list: [
-          'You can pay online by card, UPI, net banking or wallet through our payment partner, or by bank transfer or UPI to our account.',
-          'Card details are entered on the payment partner\'s secure page. We do not see or store them.',
-          'Bank transfer and UPI orders are held for 5 working days. If payment does not arrive, the order may be cancelled.',
+          'No payment is taken when you place an order on the shop. Our sales team contacts you to confirm the order and shares the payment details, usually bank transfer or UPI to our account.',
+          'We dispatch once payment is received or agreed terms are in place. If payment does not arrive within 5 working days of confirmation, the order may be cancelled.',
         ],
       },
       { title: 'Delivery', body: ['Delivery is covered by our Shipping Policy. Ownership and risk pass to you on delivery.'], link: { to: '/shipping-policy', label: 'Shipping Policy' } },

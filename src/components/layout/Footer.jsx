@@ -163,7 +163,7 @@ export default function Footer() {
         <div className="border-t border-white/10">
           <div className="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-white/60 sm:flex-row lg:px-8">
             <span>&copy; {year} Prosper Infotech. All rights reserved.</span>
-            <span>Pay by UPI, cards, net banking or bank transfer · GST invoice on every order</span>
+            <span>{config.direct_orders ? 'Order online, pay after our team confirms' : 'Pay by UPI, cards, net banking or bank transfer'} · GST invoice on every order</span>
           </div>
         </div>
       </div>

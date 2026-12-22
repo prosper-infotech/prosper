@@ -392,7 +392,7 @@ export default function ProductPage() {
           </div>
 
           <ul className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {BADGES.map(({ icon: Icon, text }) => (
+            {BADGES.map((b) => (b.icon === CreditCard && config.direct_orders ? { ...b, text: 'No advance payment' } : b)).map(({ icon: Icon, text }) => (
               <li key={text} className="flex flex-col items-center gap-1.5 rounded-lg border border-[#eaeaec] bg-white px-2 py-3 text-center text-xs font-semibold text-ink-900">
                 <Icon className="h-6 w-6 stroke-[1.5] text-primary" aria-hidden="true" />
                 {text}

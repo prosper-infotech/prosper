@@ -42,7 +42,7 @@ export const FAQ_GROUPS = [
       {
         question: 'How can I pay?',
         answer:
-          'You can pay online by card, UPI or net banking, or choose bank transfer or UPI and pay from your own bank app. We confirm your order by email as soon as the payment arrives.',
+          'There is no payment at checkout. Place your order and our sales team calls you to confirm it, then shares the payment details (bank transfer or UPI). For regular business customers we can also work with purchase orders.',
       },
       {
         question: 'Do you offer credit or purchase orders for companies?',

@@ -12,7 +12,9 @@ export default function TrustStrip({ className = '' }) {
       text: config.free_shipping_threshold_paise ? `On orders over ${formatINR(config.free_shipping_threshold_paise)}` : 'Tracked courier to your door',
     },
     { icon: FileText, title: 'GST invoice', text: 'Prices include GST, claim input credit' },
-    { icon: ShieldCheck, title: 'Secure payment', text: 'Card, UPI, net banking or bank transfer' },
+    config.direct_orders
+      ? { icon: ShieldCheck, title: 'No advance payment', text: 'Order now, our team calls to confirm' }
+      : { icon: ShieldCheck, title: 'Secure payment', text: 'Card, UPI, net banking or bank transfer' },
     { icon: Headset, title: 'Expert support', text: 'Help choosing, set-up and after-sales' },
   ]
   return (
