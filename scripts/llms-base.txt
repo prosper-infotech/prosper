@@ -1,0 +1,49 @@
+# Prosper Infotech
+
+> Prosper Infotech builds AI, RFID, GPS and IoT software and hardware for logistics: warehouses, yards, container freight stations (CFS), ports, fleets and manufacturing sites. Products include ContainerVision AI (container yard and CFS automation), ForkliftVision AI (pallet tracking and forklift safety), GateVision, YardVision AI, DockVision AI, Prosper WMS, Prosper Asset Tracking and Prosper VMS (vehicle and transporter management). Offices in Dallas, Texas (USA) and Pune (India). Services include AI software development, RFID implementation, industrial IoT, IBM i / AS400 development and technology resource outsourcing.
+
+Prosper Infotech sells to businesses. Pricing is by quote after a requirement discussion. To get in touch, use the contact form at https://www.prosperinfotech.com/contact, WhatsApp +1 940 758 3271, or call +1 940 758 3271 (US) or +91 922 689 1830 (India). Product demos can be booked at https://calendly.com/prosperinfotech-sales/30min.
+
+## Solutions
+
+- [Warehouse Solutions](https://www.prosperinfotech.com/solutions/warehouse-solutions): WMS, inventory management, warehouse automation and dock management.
+- [Yard Solutions](https://www.prosperinfotech.com/solutions/yard-solutions): yard management, trailer management, gate automation and appointment scheduling.
+- [Fleet Management](https://www.prosperinfotech.com/solutions/fleet-management): GPS fleet tracking, vehicle monitoring, driver management, transporter portals and billing.
+- [RFID & GPS Solutions](https://www.prosperinfotech.com/solutions/rfid-gps-solutions): RFID inventory, asset and container tracking, RFID gate automation.
+- [Asset Tracking](https://www.prosperinfotech.com/solutions/asset-tracking): equipment, medical, manufacturing and logistics assets.
+- [Container Terminal Automation](https://www.prosperinfotech.com/solutions/container-terminal-automation): CFS automation, AI container inventory, container tracking.
+- [Gate, Yard and Dock Vision AI](https://www.prosperinfotech.com/solutions/gate-yard-dock-vision-ai): container OCR, inspection, reach stacker automation.
+- [Industrial IoT](https://www.prosperinfotech.com/solutions/industrial-iot): edge computing, edge AI, sensors, LoRaWAN, smart factory.
+- [AI & Computer Vision](https://www.prosperinfotech.com/solutions/ai-computer-vision): OCR, video analytics, object detection, AI attendance and inspection.
+- [Workforce Management](https://www.prosperinfotech.com/solutions/workforce-management): HRMS, payroll, attendance and productivity monitoring.
+
+## Products
+
+- [Software platforms](https://www.prosperinfotech.com/products/software): Prosper WMS, Asset Tracking, RFID + GPS inventory tracking, video-based attendance and the vision AI products below.
+- [ContainerVision AI](https://www.prosperinfotech.com/products/software/containervision-ai): AI container yard and CFS automation with container OCR and live inventory.
+- [YardVision AI](https://www.prosperinfotech.com/products/software/yardvision-ai) and [DockVision AI](https://www.prosperinfotech.com/products/software/dockvision-ai): yard and dock visibility with cameras and AI.
+- [Prosper WMS](https://www.prosperinfotech.com/products/software/wms): warehouse management system.
+- [Prosper Asset Tracking](https://www.prosperinfotech.com/products/software/asset-tracking): asset tracking with RFID, GPS and barcodes.
+- [Hardware](https://www.prosperinfotech.com/products/hardware): fixed and handheld RFID readers, antennas, GPS devices, AI/OCR/ANPR cameras, edge boxes and IoT gateways.
+- [RFID & Barcode Products](https://www.prosperinfotech.com/products/rfid-assets): RFID tags and labels, readers, barcode and QR scanners, label printers. Quote on request.
+
+## Services
+
+- [AI Software Development](https://www.prosperinfotech.com/services/ai-software-development): AI and machine learning, computer vision and OCR, automation, analytics, edge AI.
+- [RFID Services](https://www.prosperinfotech.com/services/rfid-services): consulting, implementation, integration and support.
+- [Industrial IoT Services](https://www.prosperinfotech.com/services/industrial-iot-services): IoT development, LoRaWAN, device and camera integration, edge AI, cloud connectivity.
+- [Technology Resource Outsourcing](https://www.prosperinfotech.com/services/technology-outsourcing): dedicated engineers, engineering pods and managed support.
+- [IBM i / AS400](https://www.prosperinfotech.com/ibm-i-as400): development and modernization for IBM i systems.
+
+## Industries
+
+Logistics, warehousing, manufacturing, ports and terminals, CFS, supply chain, 3PL, cold chain, healthcare, pharma, retail, construction, media and entertainment. See https://www.prosperinfotech.com/industries.
+
+## Company and help
+
+- [About Prosper Infotech](https://www.prosperinfotech.com/about)
+- [FAQs](https://www.prosperinfotech.com/resources/faqs)
+- [Videos and product demos](https://www.prosperinfotech.com/resources/videos)
+- [Contact](https://www.prosperinfotech.com/contact)
+- YouTube: https://www.youtube.com/@prosper_infotech
+- LinkedIn: https://www.linkedin.com/company/prosperinfotechllc/
