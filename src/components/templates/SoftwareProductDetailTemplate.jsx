@@ -8,13 +8,15 @@ import Reveal from '../motion/Reveal'
 import useDocumentTitle from '../../hooks/useDocumentTitle'
 import { SOFTWARE_PRODUCTS } from '../../data/softwareProductsDetail'
 import RelatedContent from '../../components/ui/RelatedContent'
+import FAQAccordion from '../ui/FAQAccordion'
+import { PRODUCT_ANSWERS } from '../../data/productAnswers'
 
 export default function SoftwareProductDetailTemplate({ detail }) {
   const { name, tagline, description, seoTitle, seoDescription, h1, badge, process, features, highlights, idealFor, architecture, reachStackerPanel, dataPoints, path } = detail
   const siblings = SOFTWARE_PRODUCTS.filter((p) => p.path !== path)
 
-  useDocumentTitle(seoTitle, seoDescription, {
-    '@context': 'https://schema.org',
+  const answers = PRODUCT_ANSWERS[path]
+  const app = {
     '@type': 'SoftwareApplication',
     name,
     description: tagline ? `${tagline} — ${description}` : description,
@@ -22,13 +24,43 @@ export default function SoftwareProductDetailTemplate({ detail }) {
     operatingSystem: 'Web-based',
     brand: { '@type': 'Brand', name: 'Prosper Infotech' },
     url: `https://www.prosperinfotech.com${path}`,
-  })
+  }
+  useDocumentTitle(
+    seoTitle,
+    seoDescription,
+    answers?.faqs
+      ? {
+          '@context': 'https://schema.org',
+          '@graph': [
+            app,
+            {
+              '@type': 'FAQPage',
+              mainEntity: answers.faqs.map((faq) => ({
+                '@type': 'Question',
+                name: faq.question,
+                acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+              })),
+            },
+          ],
+        }
+      : { '@context': 'https://schema.org', ...app },
+  )
 
   return (
     <>
       <Breadcrumb title={name} parent="Software" parentPath="/products/software" description={description} h1={h1} />
 
       <div className="bg-gradient-to-b from-[#fffdf6] to-[#fff8dc]">
+        {answers?.summary && (
+          <section className="max-w-4xl mx-auto px-6 pt-12">
+            <Reveal>
+              <p className="rounded-xl border-l-4 border-gold-dark bg-white/70 px-5 py-4 text-lg font-medium text-primary shadow-sm">
+                {answers.summary}
+              </p>
+            </Reveal>
+          </section>
+        )}
+
         {/* Intro strip: tagline, badge, process flow */}
         {(tagline || badge || process) && (
           <section className="max-w-4xl mx-auto px-6 pt-12 pb-4 text-center">
@@ -219,6 +251,15 @@ export default function SoftwareProductDetailTemplate({ detail }) {
             </Link>
           </div>
         </section>
+
+        {answers?.faqs && (
+          <section id="faqs" className="max-w-3xl mx-auto px-6 py-16 scroll-mt-36">
+            <SectionHeading eyebrow="FAQs" title={`Questions about ${name}`} />
+            <div className="mt-8">
+              <FAQAccordion items={answers.faqs} />
+            </div>
+          </section>
+        )}
 
         <RelatedContent path={path} />
         <CTABand

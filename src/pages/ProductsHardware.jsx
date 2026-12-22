@@ -4,6 +4,9 @@ import CTABand from '../components/ui/CTABand'
 import Reveal from '../components/motion/Reveal'
 import useDocumentTitle from '../hooks/useDocumentTitle'
 import RelatedContent from '../components/ui/RelatedContent'
+import SectionHeading from '../components/ui/SectionHeading'
+import FAQAccordion from '../components/ui/FAQAccordion'
+import { PRODUCT_ANSWERS } from '../data/productAnswers'
 
 const PRODUCTS = [
   {
@@ -106,19 +109,31 @@ const PRODUCTS = [
   },
 ]
 
+const ANSWERS = PRODUCT_ANSWERS['/products/hardware']
+
 export default function ProductsHardware() {
   useDocumentTitle(
     'RFID Readers, GPS Devices & AI Edge Hardware | Prosper Infotech',
     'Industrial-grade RFID readers, GPS-enabled edge devices, AI Edge Box, and IoT gateways engineered for continuous operation in warehouses, yards, and ports.',
     {
       '@context': 'https://schema.org',
-      '@graph': PRODUCTS.map((p) => ({
-        '@type': 'Product',
-        name: p.name,
-        description: p.tagline ? `${p.tagline} — ${p.description}` : p.description,
-        brand: { '@type': 'Brand', name: 'Prosper Infotech' },
-        ...(p.badge === 'Coming Soon' ? {} : { url: `https://www.prosperinfotech.com/products/hardware#${p.key}` }),
-      })),
+      '@graph': [
+        ...PRODUCTS.map((p) => ({
+          '@type': 'Product',
+          name: p.name,
+          description: p.tagline ? `${p.tagline} — ${p.description}` : p.description,
+          brand: { '@type': 'Brand', name: 'Prosper Infotech' },
+          ...(p.badge === 'Coming Soon' ? {} : { url: `https://www.prosperinfotech.com/products/hardware#${p.key}` }),
+        })),
+        {
+          '@type': 'FAQPage',
+          mainEntity: ANSWERS.faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+          })),
+        },
+      ],
     }
   )
 
@@ -134,6 +149,9 @@ export default function ProductsHardware() {
           <h2 className="text-3xl md:text-[38px] md:leading-[44px]">
             Industrial-grade devices built for the edge
           </h2>
+          <p className="rounded-xl border-l-4 border-gold-dark bg-white px-5 py-4 text-left text-lg font-medium text-primary shadow-sm">
+            {ANSWERS.summary}
+          </p>
           <p className="text-ink-600 text-lg">
             Fixed and integrated RFID readers, GPS-enabled edge devices, AI vision computers, and
             IoT gateways — engineered for continuous operation in warehouses, yards, and ports.
@@ -207,6 +225,13 @@ export default function ProductsHardware() {
               </Reveal>
             )
           })}
+        </div>
+      </section>
+
+      <section id="faqs" className="max-w-3xl mx-auto px-6 pb-16 scroll-mt-32">
+        <SectionHeading eyebrow="FAQs" title="Questions about our hardware" />
+        <div className="mt-8">
+          <FAQAccordion items={ANSWERS.faqs} />
         </div>
       </section>
 
