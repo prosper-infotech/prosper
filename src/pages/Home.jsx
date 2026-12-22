@@ -8,6 +8,9 @@ import CallDropdown from '../components/layout/CallDropdown'
 import HeroScene from '../components/sections/HeroScene'
 import VideoCard from '../components/ui/VideoCard'
 import useDocumentTitle from '../hooks/useDocumentTitle'
+import { AnswerSummary, FAQBlock } from '../components/ui/AnswerBlocks'
+import { withFaqSchema } from '../utils/faqSchema'
+import { HOME_ANSWERS } from '../data/homeAnswers'
 import { DEMOS, videoSchema } from '../data/videos'
 import { BLOG_POSTS } from '../data/blogPosts'
 import VisionHero from '../components/sections/VisionHero'
@@ -160,7 +163,7 @@ const LATEST_POSTS = BLOG_POSTS.slice(0, 3)
 
 // The two demo videos shown on the homepage, in this order.
 const HOME_VIDEOS = ['wLIENZDi5-w', 'i7Oq3cniwa4'].map((id) => DEMOS.find((v) => v.id === id))
-const HOME_VIDEOS_SCHEMA = videoSchema(HOME_VIDEOS, 'Prosper Infotech product demo videos')
+const HOME_VIDEOS_SCHEMA = withFaqSchema(videoSchema(HOME_VIDEOS, 'Prosper Infotech product demo videos'), HOME_ANSWERS.faqs)
 
 function AnimatedStat({ value, label }) {
   const ref = useRef(null)
@@ -470,6 +473,8 @@ export default function Home({ legacy = false }) {
       </div>
       )}
 
+      <AnswerSummary>{HOME_ANSWERS.summary}</AnswerSummary>
+
       {/* Product suite */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-6">
@@ -765,6 +770,8 @@ export default function Home({ legacy = false }) {
           </Reveal>
         </div>
       </section>
+
+      <FAQBlock title="Questions about Prosper Infotech" faqs={HOME_ANSWERS.faqs} />
 
       {/* Closing CTA */}
       <section className="pb-20">

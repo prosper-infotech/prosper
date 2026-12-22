@@ -405,4 +405,158 @@ export const SOLUTION_ANSWERS = {
       },
     ],
   },
+
+  '/industries/manufacturing': {
+    summary:
+      'Prosper manufacturing solutions connect sensors, RFID tags and cameras into one platform so plant managers can see equipment, inventory and people in real time. They include industrial IoT sensor networks, RFID tracking of tools and fixtures, and AI-based attendance across shifts, without extra manual data entry.',
+    faqs: [
+      {
+        question: 'What can be monitored on a factory floor?',
+        answer:
+          'Machine condition, temperature and vibration through industrial IoT sensors, the location of tools, fixtures and mobile equipment through RFID, and material and inventory data.',
+      },
+      {
+        question: 'Can it work with our existing machines and PLCs?',
+        answer:
+          'Yes. The industrial IoT platform supports common protocols such as Modbus and OPC UA, so existing equipment can be connected without replacing it.',
+      },
+      {
+        question: 'Does it cover workforce attendance?',
+        answer:
+          'Yes. AI video-based attendance tracks attendance and productivity across shifts, and video is processed on premise.',
+      },
+    ],
+  },
+
+  '/industries/supply-chain': {
+    summary:
+      'Prosper supply chain solutions link RFID, GPS and IoT data from warehouses, yards, fleets and terminals into one platform. Teams get real-time visibility of inventory, assets and shipments from receiving to delivery, exception alerts for delays, and API integration with ERP, TMS and WMS systems.',
+    faqs: [
+      {
+        question: 'How does the platform give end-to-end visibility?',
+        answer:
+          'It collects location and identity data at each node, such as gates, yards, warehouses and vehicles, using RFID, GPS and cameras, and shows it in one place.',
+      },
+      {
+        question: 'Will it alert us to delays?',
+        answer:
+          'Yes. Real-time exception alerts notify you of delays or disruptions as they happen.',
+      },
+      {
+        question: 'Does it connect to our ERP, TMS and WMS?',
+        answer:
+          'Yes. It integrates through APIs with ERP, TMS and WMS platforms.',
+      },
+    ],
+  },
+
+  '/industries/healthcare': {
+    summary:
+      'Prosper healthcare solutions use RFID asset tracking to show where medical equipment is and what state it is in, without disturbing patient care. Check-in and check-out are logged automatically, and AI attendance tools help manage staff across departments and shifts with on-premise, privacy-first processing.',
+    faqs: [
+      {
+        question: 'What can be tracked in a hospital?',
+        answer:
+          'Mobile medical equipment and devices, with automated check-in and check-out so manual sign-out is not needed.',
+      },
+      {
+        question: 'Can it cover several buildings or campuses?',
+        answer:
+          'Yes. Multi-facility management tracks assets across buildings or campuses from one dashboard.',
+      },
+      {
+        question: 'How is staff attendance handled?',
+        answer:
+          'AI-based attendance records staff presence across departments and shifts. Video is processed on premise for privacy.',
+      },
+    ],
+  },
+
+  '/industries/pharma': {
+    summary:
+      'Prosper pharma solutions use RFID and IoT tracking for serialised visibility of inventory and shipments, down to batch and lot level. Reefer monitoring and cold chain tracking provide continuous temperature records, and auditable documentation supports regulatory compliance.',
+    faqs: [
+      {
+        question: 'Can inventory be tracked by batch and lot?',
+        answer:
+          'Yes. RFID-based tracking works down to batch and lot level.',
+      },
+      {
+        question: 'How are temperature-sensitive products handled?',
+        answer:
+          'Continuous temperature monitoring and reefer monitoring create auditable temperature records for cold chain shipments.',
+      },
+      {
+        question: 'Does it help with audits?',
+        answer:
+          'It produces auditable records of movement and conditions to support regulatory compliance. Compliance requirements themselves depend on your products and regulators, so confirm them with your quality team.',
+      },
+    ],
+  },
+
+  '/industries/retail': {
+    summary:
+      'Prosper retail solutions use RFID and barcode technology for real-time inventory accuracy across distribution centres and fulfilment sites. They speed up receiving, picking and packing, show stock across locations and connect to existing eCommerce, ERP and order management systems.',
+    faqs: [
+      {
+        question: 'How does RFID improve retail inventory accuracy?',
+        answer:
+          'RFID and barcode scanning update stock as goods move, which removes stock discrepancies and the lost sales that come from misplaced items.',
+      },
+      {
+        question: 'Does it support peak season fulfilment?',
+        answer:
+          'Yes. Optimised picking and packing workflows are built for peak volume.',
+      },
+      {
+        question: 'Can it connect to our online store and ERP?',
+        answer:
+          'Yes. It connects to existing eCommerce, ERP and order management platforms.',
+      },
+    ],
+  },
+
+  '/industries/construction': {
+    summary:
+      'Prosper construction solutions use RFID and GPS tracking to show where tools, machinery and equipment are across job sites, on site or in transit. The asset tracking platform includes the RFID hardware with no upfront cost and reports which equipment is idle and which is in use.',
+    faqs: [
+      {
+        question: 'What can be tracked on a construction site?',
+        answer:
+          'Tools and heavy machinery and other equipment, on every active job site, from one dashboard.',
+      },
+      {
+        question: 'Is there a large upfront cost?',
+        answer:
+          'No. The platform is delivered as SaaS with the RFID hardware included, so you pay monthly. Contact us for a quote based on your sites and equipment.',
+      },
+      {
+        question: 'Can it show idle equipment?',
+        answer:
+          'Yes. Utilisation reporting shows which equipment is idle and which is actively in use.',
+      },
+    ],
+  },
+
+  '/industries/media-entertainment': {
+    summary:
+      'Prosper asset tracking for media and entertainment shows where cameras, rigging and production gear are across studios, venues and locations. RFID logs check-in and check-out automatically, alerts fire when equipment moves unexpectedly, and audit-ready reports help reduce equipment loss.',
+    faqs: [
+      {
+        question: 'What equipment can be tracked?',
+        answer:
+          'Production equipment such as cameras, rigging and gear, as it moves between studios, venues and locations.',
+      },
+      {
+        question: 'How does it help prevent loss?',
+        answer:
+          'Automated check-in and check-out creates a record of who has each item, and loss prevention alerts notify you instantly when equipment moves unexpectedly.',
+      },
+      {
+        question: 'Can we track several venues at once?',
+        answer:
+          'Yes. Multi-venue management tracks assets across studios, venues and production locations.',
+      },
+    ],
+  },
 }
