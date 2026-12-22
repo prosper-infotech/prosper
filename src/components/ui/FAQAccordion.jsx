@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 
 export default function FAQAccordion({ items }) {
@@ -27,19 +27,18 @@ export default function FAQAccordion({ items }) {
                 }`}
               />
             </button>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                  className="overflow-hidden"
-                >
-                  <p className="px-5 pb-4 text-sm text-ink-600">{item.answer}</p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {/* Every answer stays in the page (just collapsed) so search engines and AI
+                crawlers that read the saved HTML can quote all of them, not only the open one. */}
+            <motion.div
+              initial={false}
+              animate={{ height: isOpen ? 'auto' : 0, opacity: isOpen ? 1 : 0 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden"
+              aria-hidden={!isOpen}
+              style={{ visibility: isOpen ? 'visible' : 'hidden' }}
+            >
+              <p className="px-5 pb-4 text-sm text-ink-600">{item.answer}</p>
+            </motion.div>
           </div>
         )
       })}

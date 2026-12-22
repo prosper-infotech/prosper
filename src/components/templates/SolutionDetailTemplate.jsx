@@ -6,6 +6,8 @@ import CTABand from '../ui/CTABand'
 import Reveal from '../motion/Reveal'
 import useDocumentTitle from '../../hooks/useDocumentTitle'
 import RelatedContent from '../../components/ui/RelatedContent'
+import FAQAccordion from '../ui/FAQAccordion'
+import { SOLUTION_ANSWERS } from '../../data/solutionAnswers'
 
 const SECTION_LINKS = [
   { id: 'overview', label: 'Overview' },
@@ -14,14 +16,34 @@ const SECTION_LINKS = [
 ]
 
 export default function SolutionDetailTemplate({ title, parentLabel, parentPath, siblings, detail, path, icons, image }) {
-  useDocumentTitle(detail.seoTitle, detail.metaDescription, {
-    '@context': 'https://schema.org',
+  const answers = SOLUTION_ANSWERS[path]
+  const service = {
     '@type': 'Service',
     name: title,
     description: detail.metaDescription,
     provider: { '@type': 'Organization', name: 'Prosper Infotech', url: 'https://www.prosperinfotech.com' },
     url: `https://www.prosperinfotech.com${path}`,
-  })
+  }
+  useDocumentTitle(
+    detail.seoTitle,
+    detail.metaDescription,
+    answers?.faqs
+      ? {
+          '@context': 'https://schema.org',
+          '@graph': [
+            service,
+            {
+              '@type': 'FAQPage',
+              mainEntity: answers.faqs.map((faq) => ({
+                '@type': 'Question',
+                name: faq.question,
+                acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+              })),
+            },
+          ],
+        }
+      : { '@context': 'https://schema.org', ...service },
+  )
 
   return (
     <>
@@ -52,6 +74,11 @@ export default function SolutionDetailTemplate({ title, parentLabel, parentPath,
         <section id="overview" className="max-w-6xl mx-auto px-6 pt-16 pb-4 scroll-mt-36">
           <div className={image ? 'grid gap-10 lg:grid-cols-[1.1fr_0.9fr] items-center' : 'max-w-4xl mx-auto'}>
             <Reveal className="flex flex-col gap-4">
+              {answers?.summary && (
+                <p className="rounded-xl border-l-4 border-gold-dark bg-white/70 px-5 py-4 text-lg font-medium text-primary shadow-sm">
+                  {answers.summary}
+                </p>
+              )}
               {detail.intro.map((para, i) => (
                 <p key={i} className="text-ink-600 text-lg">
                   {para}
@@ -127,6 +154,15 @@ export default function SolutionDetailTemplate({ title, parentLabel, parentPath,
                   {use}
                 </span>
               ))}
+            </div>
+          </section>
+        )}
+
+        {answers?.faqs && (
+          <section id="faqs" className="max-w-3xl mx-auto px-6 py-16 scroll-mt-36">
+            <SectionHeading eyebrow="FAQs" title={`Questions about ${title}`} />
+            <div className="mt-8">
+              <FAQAccordion items={answers.faqs} />
             </div>
           </section>
         )}
