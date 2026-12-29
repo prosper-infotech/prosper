@@ -613,7 +613,6 @@ export async function enquiry(request) {
   if (e.kind === 'subscribe') {
     // Saved for the admin Subscribers list first, so a mail hiccup loses nothing.
     const { repeat } = await addSubscriber({ phone: e.phone, email: e.email, page: e.page })
-    if (!repeat) await forwardEnquiryLead(e)
     if (!repeat) await sendEmail({ to, ...mail, ...(e.email ? { replyTo: e.email } : {}), type: 'enquiry' })
     return json({ ok: true })
   }

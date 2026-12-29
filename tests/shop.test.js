@@ -693,6 +693,9 @@ test('shop enquiries become CRM leads, once, without the orders endpoint', async
   try {
     const res = await api('POST', '/api/shop/enquiry', { name: 'Asha Rao', email: 'asha@example.com', phone: '98765 43210', items: [{ product: 'UHF tag', qty: 500 }], product: 'UHF tag', city: 'Pune', channel: 'Facebook', page: '/bulk-order' })
     assert.equal(res.status, 200)
+    // Pop-up sign-ups are not enquiries, so they stay out of the CRM.
+    const signUp = await api('POST', '/api/shop/enquiry', { kind: 'subscribe', phone: '+91 9812345678', page: '/' })
+    assert.equal(signUp.status, 200)
   } finally {
     globalThis.fetch = realFetch
     delete process.env.SHOP_FORWARD_LEADS

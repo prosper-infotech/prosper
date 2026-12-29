@@ -75,7 +75,7 @@ export function orderPayload(order, items, base = '') {
   }
 }
 
-// Price requests, bulk enquiries and pop-up sign-ups become leads in Prosper CRM.
+// Price requests and bulk enquiries become leads in Prosper CRM (pop-up sign-ups do not).
 // CRM_ENQUIRY_WEBHOOK_URL is for enquiries only, so setting it never turns orders into leads.
 export async function forwardEnquiryLead(e) {
   const url = process.env.CRM_ENQUIRY_WEBHOOK_URL || process.env.CRM_WEBHOOK_URL || process.env.VITE_CRM_WEBHOOK_URL
@@ -104,7 +104,7 @@ export async function forwardEnquiryLead(e) {
         phone,
         company: e.company,
         product: 'RFID Hardware',
-        campaign: e.kind === 'subscribe' ? 'Shop pop-up sign-up' : items.length ? 'Shop bulk enquiry' : 'Shop price request',
+        campaign: items.length ? 'Shop bulk enquiry' : 'Shop price request',
         source: e.channel,
         message,
       }),
