@@ -6,7 +6,7 @@ import { priceCart, isOrderable, formatINR } from '../../shared/pricing.js'
 import { validateAddress, validateContact, EMAIL_RE } from '../../shared/india.js'
 import { PAYMENT_METHODS, nextOrderNumber, newPublicToken, publicOrder, markPaid, changeStatus, notify, orderItems, shipOrder } from '../lib/orders.js'
 import { razorpayConfigured, razorpayKeyId, createRazorpayOrder, verifyCheckoutSignature, verifyWebhookSignature } from '../lib/razorpay.js'
-import { forwardOrderLead } from '../lib/crm.js'
+import { forwardOrderLead, forwardEnquiryLead } from '../lib/crm.js'
 import { sendEmail, templates, enquiryEmail, salesRecipients } from '../lib/email.js'
 import { addSubscriber } from '../lib/subscribers.js'
 import { createLoginCode, checkLoginCode, describeDevice, createSessionToken, sessionCookie, sessionFrom, requireCustomer, findStaff } from '../lib/auth.js'
@@ -590,6 +590,8 @@ export async function enquiry(request) {
     needed_by: str(body.needed_by, 40),
     message: str(body.message, 3000),
     page: str(body.page, 300),
+    // Ad platform the visitor came from, for the CRM's Source column.
+    channel: ['Google', 'Facebook', 'Linkedin', 'Twitter'].find((c) => c === body.channel) || 'Website',
     items: (Array.isArray(body.items) ? body.items : []).slice(0, 30).map((i) => ({ product: str(i?.product, 300), qty: Math.max(0, Math.min(10_000_000, Math.floor(Number(i?.qty) || 0))) })),
   }
   // "Stay updated" sign-ups from the pop-up: an email or a phone number is enough.
@@ -611,9 +613,12 @@ export async function enquiry(request) {
   if (e.kind === 'subscribe') {
     // Saved for the admin Subscribers list first, so a mail hiccup loses nothing.
     const { repeat } = await addSubscriber({ phone: e.phone, email: e.email, page: e.page })
+    if (!repeat) await forwardEnquiryLead(e)
     if (!repeat) await sendEmail({ to, ...mail, ...(e.email ? { replyTo: e.email } : {}), type: 'enquiry' })
     return json({ ok: true })
   }
+  // Before the email, so the CRM still has the lead if the email service is down.
+  await forwardEnquiryLead(e)
   const sent = await sendEmail({ to, ...mail, ...(e.email ? { replyTo: e.email } : {}), type: 'enquiry' })
   if (!sent.ok) throw new HttpError(502, `We could not send your enquiry. Please call or WhatsApp us on ${settings.support_phone || 'our number'}.`)
   return json({ ok: true })

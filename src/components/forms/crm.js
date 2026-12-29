@@ -1,7 +1,5 @@
 import { captureUtmParams } from '../../utils/attribution'
 
-const CRM_WEBHOOK_URL = import.meta.env.VITE_CRM_WEBHOOK_URL
-
 const AD_SOURCE_MAP = {
   google: 'Google',
   facebook: 'Facebook',
@@ -26,24 +24,4 @@ export function detectCrmSource() {
     return AD_SOURCE_MAP[utm.utm_source.toLowerCase()] || 'Website'
   }
   return 'Website'
-}
-
-// Prosper CRM is a secondary channel alongside email/Privyr — fire-and-forget
-// so a CRM outage never blocks or fails the primary form submission.
-export function submitToCrm({ name, email, phone, company, product, campaign }) {
-  if (!CRM_WEBHOOK_URL || !name) return
-
-  fetch(CRM_WEBHOOK_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      name,
-      email,
-      phone,
-      company,
-      product,
-      campaign,
-      source: detectCrmSource(),
-    }),
-  }).catch(() => {})
 }

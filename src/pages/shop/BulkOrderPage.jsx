@@ -10,6 +10,7 @@ import { btn } from '../../shop/format'
 import { Spinner } from '../../shop/components/ui'
 import { EMAIL_RE } from '../../../shared/india.js'
 import { STATIC_PAGE_META } from '../../../shared/pages.js'
+import { detectCrmSource } from '../../components/forms/crm'
 
 const STEPS = [
   { icon: ClipboardList, title: 'Send your list', text: 'Products, quantities and where they should go.' },
@@ -57,7 +58,7 @@ export default function BulkOrderPage() {
     setStatus('sending')
     setServerError('')
     try {
-      await api('/shop/enquiry', { method: 'POST', body: { ...form, items: list, product: list.length ? `${list[0].product}${list.length > 1 ? ` + ${list.length - 1} more` : ''}` : 'Bulk order', page: '/bulk-order' } })
+      await api('/shop/enquiry', { method: 'POST', body: { ...form, channel: detectCrmSource(), items: list, product: list.length ? `${list[0].product}${list.length > 1 ? ` + ${list.length - 1} more` : ''}` : 'Bulk order', page: '/bulk-order' } })
       window.gtag?.('event', 'generate_lead', { event_category: 'Bulk order', event_label: list.map((r) => r.product).join(', ') })
       metaLead('Bulk order')
       setStatus('sent')

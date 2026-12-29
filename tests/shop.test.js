@@ -681,3 +681,29 @@ test('page HTML: product, category, home, private and unknown pages', async () =
     if (made) fs.rmSync('dist/_app.html')
   }
 })
+
+test('shop enquiries become CRM leads, once, without the orders endpoint', async () => {
+  const realFetch = globalThis.fetch
+  const calls = []
+  globalThis.fetch = async (url, opts) => {
+    calls.push({ url: String(url), body: opts?.body })
+    return new Response('{"status":"created"}', { status: 201 })
+  }
+  Object.assign(process.env, { SHOP_FORWARD_LEADS: 'true', CRM_ENQUIRY_WEBHOOK_URL: 'https://crm.example/enquiry' })
+  try {
+    const res = await api('POST', '/api/shop/enquiry', { name: 'Asha Rao', email: 'asha@example.com', phone: '98765 43210', items: [{ product: 'UHF tag', qty: 500 }], product: 'UHF tag', city: 'Pune', channel: 'Facebook', page: '/bulk-order' })
+    assert.equal(res.status, 200)
+  } finally {
+    globalThis.fetch = realFetch
+    delete process.env.SHOP_FORWARD_LEADS
+    delete process.env.CRM_ENQUIRY_WEBHOOK_URL
+  }
+  const toCrm = calls.filter((c) => c.url === 'https://crm.example/enquiry')
+  assert.equal(toCrm.length, 1)
+  const lead = JSON.parse(toCrm[0].body)
+  assert.equal(lead.phone, '+91 9876543210')
+  assert.equal(lead.product, 'RFID Hardware')
+  assert.equal(lead.campaign, 'Shop bulk enquiry')
+  assert.equal(lead.source, 'Facebook')
+  assert.match(lead.message, /UHF tag x 500/)
+})

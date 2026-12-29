@@ -7,6 +7,7 @@ import { api } from '../api'
 import { metaLead } from '../track'
 import { Spinner } from './ui'
 import { EMAIL_RE } from '../../../shared/india.js'
+import { detectCrmSource } from '../../components/forms/crm'
 
 const SEEN_KEY = 'shop_popup_seen'
 const DONE_KEY = 'shop_popup_done'
@@ -120,7 +121,7 @@ export default function WelcomePopup() {
     setError('')
     setStatus('sending')
     try {
-      await api('/shop/enquiry', { method: 'POST', body: { kind: 'subscribe', phone: digits ? `+91 ${digits}` : '', email: email.trim(), website, page: pathname } })
+      await api('/shop/enquiry', { method: 'POST', body: { kind: 'subscribe', phone: digits ? `+91 ${digits}` : '', email: email.trim(), website, page: pathname, channel: detectCrmSource() } })
       window.gtag?.('event', 'sign_up', { method: 'Shop pop-up' })
       metaLead('Shop pop-up sign-up')
       put(DONE_KEY, '1')

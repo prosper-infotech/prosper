@@ -75,6 +75,49 @@ export function orderPayload(order, items, base = '') {
   }
 }
 
+// Price requests, bulk enquiries and pop-up sign-ups become leads in Prosper CRM.
+// CRM_ENQUIRY_WEBHOOK_URL is for enquiries only, so setting it never turns orders into leads.
+export async function forwardEnquiryLead(e) {
+  const url = process.env.CRM_ENQUIRY_WEBHOOK_URL || process.env.CRM_WEBHOOK_URL || process.env.VITE_CRM_WEBHOOK_URL
+  if (!url || !leadForwardingOn()) return { skipped: true }
+  const items = e.items.filter((i) => i.product)
+  const digits = e.phone.replace(/\D/g, '')
+  const phone = e.phone.startsWith('+') ? e.phone : digits.length === 10 ? `+91 ${digits}` : e.phone
+  const message = [
+    e.product && `Asked about: ${e.product}`,
+    ...items.map((i) => `- ${i.product}${i.qty ? ` x ${i.qty}` : ''}`),
+    e.city && `City: ${e.city}`,
+    e.gstin && `GSTIN: ${e.gstin}`,
+    e.needed_by && `Needed by: ${e.needed_by}`,
+    e.message,
+    e.page && `Shop page: ${e.page}`,
+  ]
+    .filter(Boolean)
+    .join('\n')
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: e.name,
+        email: e.email,
+        phone,
+        company: e.company,
+        product: 'RFID Hardware',
+        campaign: e.kind === 'subscribe' ? 'Shop pop-up sign-up' : items.length ? 'Shop bulk enquiry' : 'Shop price request',
+        source: e.channel,
+        message,
+      }),
+      signal: AbortSignal.timeout(4000),
+    })
+    if (!res.ok) console.error(`[shop] CRM did not accept an enquiry: ${res.status}`)
+    return { ok: res.ok }
+  } catch (err) {
+    console.error('[shop] CRM enquiry copy failed', err.message)
+    return { ok: false }
+  }
+}
+
 // Orders tab endpoint in Prosper CRM (separate from its leads). Needs both the
 // address and the shared secret; the secret is never logged.
 const ordersEndpoint = () => {

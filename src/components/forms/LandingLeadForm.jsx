@@ -5,7 +5,7 @@ import PhoneField from './PhoneField'
 import { useNavigate } from 'react-router-dom'
 import Button from '../ui/Button'
 import { submitToPrivyr } from './privyr'
-import { submitToCrm } from './crm'
+import { detectCrmSource } from './crm'
 import { submitToZoho } from './zoho'
 import { attributeSource, captureUtmParams } from '../../utils/attribution'
 
@@ -26,6 +26,7 @@ async function submitLead(data) {
       message: data.message,
       website: data.website,
       page: typeof window !== 'undefined' ? window.location.pathname : '',
+      channel: detectCrmSource(),
     }),
   })
   if (!res.ok) throw new Error('Enquiry could not be sent')
@@ -89,14 +90,6 @@ export default function LandingLeadForm({
           .filter(Boolean)
           .join(' | '),
         source,
-      })
-      submitToCrm({
-        name: data.name,
-        email: data.email,
-        phone: data.phone,
-        company: data.company,
-        product,
-        campaign,
       })
       submitToZoho({
         name: data.name,
